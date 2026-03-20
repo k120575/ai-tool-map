@@ -5,4 +5,4 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "ai-tool-map-db"
-database_id = "your-database-id-here"
+database_id = "14b5280a-123b-4020-aec9-41f4b52e15cd"
