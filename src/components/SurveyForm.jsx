@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { cities } from '../data/cities';
 import { occupations } from '../data/occupations';
-import { aiTools } from '../data/aiTools';
+import { aiToolCategories } from '../data/aiTools';
 
 const ageRanges = [
   { id: '18-24', label: '18–24 歲' },
@@ -80,10 +80,10 @@ export default function SurveyForm({ onSubmit, loading }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-7 sm:space-y-8">
+    <form onSubmit={handleSubmit} className="space-y-8 sm:space-y-10">
       {/* 縣市 */}
       <fieldset>
-        <label className="block text-sm font-semibold text-surface-800 mb-2">
+        <label className="block text-sm font-semibold text-surface-800 mb-2.5">
           📍 你住在哪裡？
         </label>
         <select
@@ -98,15 +98,15 @@ export default function SurveyForm({ onSubmit, loading }) {
             </option>
           ))}
         </select>
-        {errors.city && <p className="text-red-500 text-xs mt-1.5">{errors.city}</p>}
+        {errors.city && <p className="text-red-500 text-xs mt-2">{errors.city}</p>}
       </fieldset>
 
       {/* 年齡段 */}
       <fieldset>
-        <label className="block text-sm font-semibold text-surface-800 mb-2.5">
+        <label className="block text-sm font-semibold text-surface-800 mb-3">
           🎂 你的年齡段？
         </label>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           {ageRanges.map((a) => (
             <button
               key={a.id}
@@ -119,16 +119,16 @@ export default function SurveyForm({ onSubmit, loading }) {
           ))}
         </div>
         {errors.age_range && (
-          <p className="text-red-500 text-xs mt-1.5">{errors.age_range}</p>
+          <p className="text-red-500 text-xs mt-2">{errors.age_range}</p>
         )}
       </fieldset>
 
       {/* 職業 */}
       <fieldset>
-        <label className="block text-sm font-semibold text-surface-800 mb-2.5">
+        <label className="block text-sm font-semibold text-surface-800 mb-3">
           💼 你的職業？
         </label>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           {occupations.map((o) => (
             <button
               key={o.id}
@@ -152,29 +152,40 @@ export default function SurveyForm({ onSubmit, loading }) {
           />
         )}
         {errors.occupation && (
-          <p className="text-red-500 text-xs mt-1.5">{errors.occupation}</p>
+          <p className="text-red-500 text-xs mt-2">{errors.occupation}</p>
         )}
       </fieldset>
 
-      {/* AI 工具 */}
+      {/* AI 工具（分類） */}
       <fieldset>
         <label className="block text-sm font-semibold text-surface-800 mb-1.5">
           🤖 你正在使用哪些 AI 工具？
         </label>
-        <p className="text-xs text-surface-500 mb-3">可多選，也可自行新增</p>
-        <div className="flex flex-wrap gap-2 mb-3">
-          {aiTools.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className={`chip ${form.ai_tools.includes(t.name) ? 'selected' : ''}`}
-              onClick={() => toggleTool(t.name)}
-            >
-              {t.icon} {t.name}
-            </button>
+        <p className="text-xs text-surface-500 mb-4">可多選，也可自行新增</p>
+
+        <div className="space-y-5">
+          {aiToolCategories.map((cat) => (
+            <div key={cat.label}>
+              <p className="text-xs font-semibold text-surface-500 mb-2 uppercase tracking-wide">
+                {cat.label}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {cat.tools.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`chip ${form.ai_tools.includes(t.name) ? 'selected' : ''}`}
+                    onClick={() => toggleTool(t.name)}
+                  >
+                    {t.icon} {t.name}
+                  </button>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
-        <div className="flex gap-2">
+
+        <div className="flex gap-2 mt-4">
           <input
             type="text"
             className="form-field flex-1 min-w-0"
@@ -196,34 +207,40 @@ export default function SurveyForm({ onSubmit, loading }) {
             + 新增
           </button>
         </div>
+
         {form.ai_tools.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {form.ai_tools.map((name) => (
-              <span key={name} className="tool-tag">
-                {name}
-                <button
-                  type="button"
-                  className="tool-tag-remove"
-                  onClick={() => toggleTool(name)}
-                  aria-label={`移除 ${name}`}
-                >
-                  ×
-                </button>
-              </span>
-            ))}
+          <div className="mt-4 p-3 bg-primary-50/50 rounded-xl">
+            <p className="text-xs text-surface-500 mb-2">
+              已選擇 {form.ai_tools.length} 個工具：
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {form.ai_tools.map((name) => (
+                <span key={name} className="tool-tag">
+                  {name}
+                  <button
+                    type="button"
+                    className="tool-tag-remove"
+                    onClick={() => toggleTool(name)}
+                    aria-label={`移除 ${name}`}
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+            </div>
           </div>
         )}
         {errors.ai_tools && (
-          <p className="text-red-500 text-xs mt-1.5">{errors.ai_tools}</p>
+          <p className="text-red-500 text-xs mt-2">{errors.ai_tools}</p>
         )}
       </fieldset>
 
       {/* 每日使用時間 */}
       <fieldset>
-        <label className="block text-sm font-semibold text-surface-800 mb-2.5">
+        <label className="block text-sm font-semibold text-surface-800 mb-3">
           ⏱ 你每天使用 AI 工具多久？
         </label>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           {dailyUsageOptions.map((u) => (
             <button
               key={u.id}
@@ -236,14 +253,14 @@ export default function SurveyForm({ onSubmit, loading }) {
           ))}
         </div>
         {errors.daily_usage && (
-          <p className="text-red-500 text-xs mt-1.5">{errors.daily_usage}</p>
+          <p className="text-red-500 text-xs mt-2">{errors.daily_usage}</p>
         )}
       </fieldset>
 
       {/* Submit */}
       <button
         type="submit"
-        className="btn-primary w-full text-base sm:text-lg py-3.5 sm:py-4"
+        className="btn-primary w-full text-base sm:text-lg py-4"
         disabled={loading}
       >
         {loading ? '送出中...' : '🚀 送出我的 AI 使用紀錄'}

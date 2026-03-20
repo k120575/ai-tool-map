@@ -29,7 +29,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 page-section">
+      <section className="relative overflow-hidden pt-14 pb-20 sm:pt-24 sm:pb-28 px-5 sm:px-8">
         {/* Background decorations */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-primary-200/30 blur-3xl" />
@@ -38,28 +38,28 @@ export default function HomePage() {
 
         <div className="relative max-w-3xl mx-auto text-center">
           <div className="animate-float-in">
-            <span className="inline-block px-4 py-1.5 bg-primary-100 text-primary-700 rounded-full text-sm font-semibold mb-5">
+            <span className="inline-block px-4 py-1.5 bg-primary-100 text-primary-700 rounded-full text-sm font-semibold mb-6">
               🇹🇼 台灣人的 AI 都用什麼？
             </span>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-surface-900 mb-4 leading-tight tracking-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-surface-900 mb-5 leading-tight tracking-tight">
               看看跟你一樣的人
               <br />
               <span className="bg-gradient-to-r from-primary-500 to-accent-500 bg-clip-text text-transparent">
                 實際在用什麼 AI
               </span>
             </h1>
-            <p className="text-base sm:text-lg text-surface-600 max-w-xl mx-auto mb-8 leading-relaxed">
+            <p className="text-base sm:text-lg text-surface-600 max-w-xl mx-auto mb-10 leading-relaxed">
               AI 工具太多學不完？別焦慮。
               <br className="hidden sm:block" />
               填寫 30 秒問卷，看看同縣市、同職業的人都在用什麼。
             </p>
           </div>
 
-          <div className="animate-float-in-delay flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-            <Link to="/survey" className="btn-primary w-full sm:w-auto text-base sm:text-lg px-6 sm:px-8 py-3.5 sm:py-4">
+          <div className="animate-float-in-delay flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link to="/survey" className="btn-primary w-full sm:w-auto text-base sm:text-lg px-8 py-4">
               🚀 開始填寫（30 秒）
             </Link>
-            <Link to="/explore" className="btn-secondary w-full sm:w-auto text-base sm:text-lg px-6 sm:px-8 py-3.5 sm:py-4">
+            <Link to="/explore" className="btn-secondary w-full sm:w-auto text-base sm:text-lg px-8 py-4">
               🗺️ 探索地圖
             </Link>
           </div>
@@ -67,10 +67,10 @@ export default function HomePage() {
       </section>
 
       {/* Counter + Map */}
-      <section className="max-w-4xl mx-auto page-section pb-16 sm:pb-24">
+      <section className="max-w-4xl mx-auto px-5 sm:px-8 pb-20 sm:pb-28">
         {/* Live counter */}
-        <div className="text-center mb-8 sm:mb-10">
-          <div className="glass-card inline-flex items-center gap-3 sm:gap-4 px-6 sm:px-8 py-4 sm:py-5 animate-pulse-glow">
+        <div className="text-center mb-10 sm:mb-12">
+          <div className="glass-card inline-flex items-center gap-3 sm:gap-4 px-7 sm:px-9 py-4 sm:py-5 animate-pulse-glow">
             <div className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse flex-shrink-0" />
             <div className="flex items-baseline gap-2">
               <span className="text-3xl sm:text-4xl font-black text-primary-600 tabular-nums">
@@ -82,11 +82,11 @@ export default function HomePage() {
         </div>
 
         {/* Map */}
-        <div className="glass-card p-5 sm:p-8 lg:p-10">
-          <h2 className="text-lg sm:text-xl font-bold text-surface-800 mb-1.5 text-center">
+        <div className="glass-card p-6 sm:p-10 lg:p-12">
+          <h2 className="text-lg sm:text-xl font-bold text-surface-800 mb-2 text-center">
             📊 全台 AI 使用熱度
           </h2>
-          <p className="text-sm text-surface-500 text-center mb-5 sm:mb-6">
+          <p className="text-sm text-surface-500 text-center mb-6 sm:mb-8">
             顏色越深代表越多人填寫，點擊縣市可查看詳情
           </p>
           <div className="flex justify-center">

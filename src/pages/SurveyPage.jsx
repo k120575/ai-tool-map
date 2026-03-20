@@ -32,11 +32,11 @@ export default function SurveyPage() {
   }
 
   return (
-    <div className="py-8 sm:py-12 page-section">
+    <div className="py-10 sm:py-14 px-5 sm:px-8">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-8 sm:mb-10 animate-float-in">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-surface-900 mb-2 sm:mb-3">
+        <div className="text-center mb-10 sm:mb-12 animate-float-in">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-surface-900 mb-3">
             📝 填寫你的 AI 使用紀錄
           </h1>
           <p className="text-sm sm:text-base text-surface-600">
@@ -45,9 +45,9 @@ export default function SurveyPage() {
         </div>
 
         {/* Form */}
-        <div className="glass-card-strong p-5 sm:p-8 lg:p-10 animate-float-in-delay">
+        <div className="glass-card-strong p-6 sm:p-10 lg:p-12 animate-float-in-delay">
           {error && (
-            <div className="bg-red-50 border border-red-100 text-red-600 rounded-xl p-3.5 sm:p-4 mb-6 text-sm">
+            <div className="bg-red-50 border border-red-100 text-red-600 rounded-xl p-4 mb-8 text-sm">
               ⚠️ {error}
             </div>
           )}
