@@ -29,7 +29,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden pt-14 pb-20 sm:pt-24 sm:pb-28 px-5 sm:px-8">
+      <section className="relative overflow-hidden pt-14 pb-14 sm:pt-24 sm:pb-20 px-5 sm:px-8">
         {/* Background decorations */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-primary-200/30 blur-3xl" />
@@ -69,7 +69,7 @@ export default function HomePage() {
       {/* Counter + Map */}
       <section className="max-w-4xl mx-auto px-5 sm:px-8 pb-20 sm:pb-28">
         {/* Live counter */}
-        <div className="text-center mb-10 sm:mb-12">
+        <div className="text-center mb-12 sm:mb-14">
           <div className="glass-card inline-flex items-center gap-3 sm:gap-4 px-7 sm:px-9 py-4 sm:py-5 animate-pulse-glow">
             <div className="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse flex-shrink-0" />
             <div className="flex items-baseline gap-2">
@@ -86,7 +86,7 @@ export default function HomePage() {
           <h2 className="text-lg sm:text-xl font-bold text-surface-800 mb-2 text-center">
             📊 全台 AI 使用熱度
           </h2>
-          <p className="text-sm text-surface-500 text-center mb-6 sm:mb-8">
+          <p className="text-sm text-surface-500 text-center mb-8 sm:mb-10">
             顏色越深代表越多人填寫，點擊縣市可查看詳情
           </p>
           <div className="flex justify-center">

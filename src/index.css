@@ -27,27 +27,21 @@
   --color-surface-900: oklch(0.18 0.02 260);
 }
 
-/* === Base === */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* === Base (must be in @layer so Tailwind utilities win) === */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  font-family: var(--font-sans);
-  background: linear-gradient(160deg, var(--color-surface-50) 0%, var(--color-primary-50) 50%, var(--color-surface-50) 100%);
-  background-attachment: fixed;
-  color: var(--color-surface-800);
-  min-height: 100vh;
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(160deg, var(--color-surface-50) 0%, var(--color-primary-50) 50%, var(--color-surface-50) 100%);
+    background-attachment: fixed;
+    color: var(--color-surface-800);
+    min-height: 100vh;
+  }
 }
 
 /* === Glass Card === */

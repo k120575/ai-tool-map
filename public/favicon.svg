@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" /> <!-- Tailwind Blue 500 -->
+      <stop offset="100%" stop-color="#8b5cf6" /> <!-- Tailwind Violet 500 -->
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+  
+  <!-- 圓角矩形背景 -->
+  <rect width="120" height="120" rx="32" fill="url(#bg-grad)" />
+  
+  <!-- 地圖打卡圖標 (Map Pin) -->
+  <path d="M60 25 C42 25 32 38 32 55 C32 75 60 95 60 95 C60 95 88 75 88 55 C88 38 78 25 60 25 Z" fill="#ffffff" filter="url(#shadow)" />
+  
+  <!-- AI 閃耀星芒 (Sparkles) -->
+  <path d="M60 35 C62.5 45.5 65.5 48.5 76 51 C65.5 53.5 62.5 56.5 60 67 C57.5 56.5 54.5 53.5 44 51 C54.5 48.5 57.5 45.5 60 35 Z" fill="#fbbf24" />
+</svg>
