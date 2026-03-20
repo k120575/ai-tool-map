@@ -1,0 +1,16 @@
+export const occupations = [
+  { id: 'engineer', label: '工程師' },
+  { id: 'designer', label: '設計師' },
+  { id: 'marketing', label: '行銷' },
+  { id: 'pm', label: '產品經理 / PM' },
+  { id: 'student', label: '學生' },
+  { id: 'teacher', label: '教師' },
+  { id: 'freelancer', label: '自由業' },
+  { id: 'finance', label: '金融業' },
+  { id: 'medical', label: '醫療業' },
+  { id: 'media', label: '媒體 / 內容創作' },
+  { id: 'sales', label: '業務' },
+  { id: 'hr', label: '人資' },
+  { id: 'legal', label: '法律' },
+  { id: 'other', label: '其他' },
+];
