@@ -160,7 +160,7 @@ export async function getTwinCount(tools, occupation) {
   return data.count;
 }
 
-export async function getCityDetail(city, occupation) {
+export async function getCityDetail(city, occupation, ageRange) {
   if (MOCK_ENABLED) {
     if (occupation && mockCityDetails._withOccupation[occupation]) {
       return mockCityDetails._withOccupation[occupation];
@@ -181,6 +181,7 @@ export async function getCityDetail(city, occupation) {
 
   const params = new URLSearchParams({ type: 'city_detail', city });
   if (occupation) params.set('occupation', occupation);
+  if (ageRange) params.set('age_range', ageRange);
   const res = await fetch(`${API_BASE}/stats?${params}`);
   if (!res.ok) throw new Error(`Failed to fetch city detail (${res.status})`);
   return res.json();

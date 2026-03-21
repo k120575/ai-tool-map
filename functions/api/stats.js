@@ -118,6 +118,7 @@ async function getTwinCount(db, tools, occupation) {
 async function getCityDetail(db, params) {
   const city = params.get('city');
   const occupation = params.get('occupation');
+  const ageRange = params.get('age_range');
 
   if (!city) {
     return Response.json({ error: 'city is required' }, { status: 400 });
@@ -129,6 +130,11 @@ async function getCityDetail(db, params) {
   if (occupation) {
     whereClause += ' AND occupation = ?';
     bindings.push(occupation);
+  }
+
+  if (ageRange) {
+    whereClause += ' AND age_range = ?';
+    bindings.push(ageRange);
   }
 
   // Count
