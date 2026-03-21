@@ -37,10 +37,12 @@ export default function ResultCard({
     try {
       const blob = await generateShareImage(cardRef.current);
       const result = await shareImage(blob);
-      if (result === 'copied') {
-        showToast('圖片已複製到剪貼簿！');
-      } else if (result === true) {
+      if (result === 'shared') {
         showToast('分享成功！');
+      } else if (result === 'copied') {
+        showToast('圖片已複製到剪貼簿！');
+      } else if (result === 'cancelled') {
+        // User cancelled native share — do nothing
       } else {
         // Native share & clipboard both unavailable — fall back to download
         await downloadImage(blob);
