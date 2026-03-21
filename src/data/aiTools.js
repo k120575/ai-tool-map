@@ -47,6 +47,7 @@ export const aiToolCategories = [
       { id: 'replit', name: 'Replit AI', icon: '💻' },
       { id: 'trae', name: 'Trae', icon: '🌲' },
       { id: 'augment', name: 'Augment Code', icon: '🧬' },
+      { id: 'codex', name: 'Codex (OpenAI)', icon: '📦' },
     ],
   },
   {
@@ -68,6 +69,7 @@ export const aiToolCategories = [
       { id: 'remove_bg', name: 'Remove.bg', icon: '🗑️' },
       { id: 'photoroom', name: 'PhotoRoom', icon: '📷' },
       { id: 'magnific', name: 'Magnific AI', icon: '🔍' },
+      { id: 'figma_ai', name: 'Figma AI', icon: '🎨' },
     ],
   },
   {
