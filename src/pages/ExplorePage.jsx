@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import TaiwanMap from '../components/TaiwanMap';
 import CityPanel from '../components/CityPanel';
 import { getCityCounts, getCityDetail } from '../lib/api';
-import { occupations } from '../data/occupations';
+import { occupationCategories } from '../data/occupations';
 import { displayName } from '../components/TaiwanMap';
 
 export default function ExplorePage() {
@@ -73,10 +73,14 @@ export default function ExplorePage() {
               onChange={(e) => setOccupation(e.target.value)}
             >
               <option value="">全部職業</option>
-              {occupations.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.label}
-                </option>
+              {occupationCategories.map((cat) => (
+                <optgroup key={cat.label} label={cat.label}>
+                  {cat.items.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.label}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>

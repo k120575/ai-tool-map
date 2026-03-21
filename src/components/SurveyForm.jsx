@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { cities } from '../data/cities';
-import { occupations } from '../data/occupations';
+import { occupationCategories } from '../data/occupations';
 import { aiToolCategories } from '../data/aiTools';
 
 const ageRanges = [
@@ -123,21 +123,31 @@ export default function SurveyForm({ onSubmit, loading }) {
         )}
       </fieldset>
 
-      {/* 職業 */}
+      {/* 職業（分類） */}
       <fieldset>
         <label className="block text-sm font-semibold text-surface-800 mb-3">
           💼 你的職業？
         </label>
-        <div className="flex flex-wrap gap-2.5">
-          {occupations.map((o) => (
-            <button
-              key={o.id}
-              type="button"
-              className={`chip ${form.occupation === o.id ? 'selected' : ''}`}
-              onClick={() => setForm({ ...form, occupation: o.id })}
-            >
-              {o.label}
-            </button>
+
+        <div className="space-y-5">
+          {occupationCategories.map((cat) => (
+            <div key={cat.label}>
+              <p className="text-xs font-semibold text-surface-500 mb-2 uppercase tracking-wide">
+                {cat.label}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {cat.items.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    className={`chip ${form.occupation === o.id ? 'selected' : ''}`}
+                    onClick={() => setForm({ ...form, occupation: o.id })}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
         {form.occupation === 'other' && (
