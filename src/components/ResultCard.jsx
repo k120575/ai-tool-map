@@ -42,12 +42,20 @@ export default function ResultCard({
       } else if (result === true) {
         showToast('分享成功！');
       } else {
-        downloadImage(canvas);
+        // Native share & clipboard both unavailable — fall back to download
+        await downloadImage(canvas);
         showToast('已改為下載圖片');
       }
     } catch (err) {
       console.error('Failed to share:', err);
-      showToast('分享失敗，請再試一次');
+      // Last resort: try downloading even if generateShareImage partially failed
+      try {
+        const canvas = await generateShareImage(cardRef.current);
+        await downloadImage(canvas);
+        showToast('已改為下載圖片');
+      } catch {
+        showToast('分享失敗，請再試一次');
+      }
     }
     setSharing(false);
   }
