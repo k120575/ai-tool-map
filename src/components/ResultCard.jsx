@@ -22,8 +22,8 @@ export default function ResultCard({
   async function handleDownload() {
     setSharing(true);
     try {
-      const canvas = await generateShareImage(cardRef.current);
-      downloadImage(canvas);
+      const blob = await generateShareImage(cardRef.current);
+      await downloadImage(blob);
       showToast('圖片已下載！');
     } catch (err) {
       console.error('Failed to generate image:', err);
@@ -35,27 +35,20 @@ export default function ResultCard({
   async function handleShare() {
     setSharing(true);
     try {
-      const canvas = await generateShareImage(cardRef.current);
-      const result = await shareImage(canvas);
+      const blob = await generateShareImage(cardRef.current);
+      const result = await shareImage(blob);
       if (result === 'copied') {
         showToast('圖片已複製到剪貼簿！');
       } else if (result === true) {
         showToast('分享成功！');
       } else {
         // Native share & clipboard both unavailable — fall back to download
-        await downloadImage(canvas);
+        await downloadImage(blob);
         showToast('已改為下載圖片');
       }
     } catch (err) {
       console.error('Failed to share:', err);
-      // Last resort: try downloading even if generateShareImage partially failed
-      try {
-        const canvas = await generateShareImage(cardRef.current);
-        await downloadImage(canvas);
-        showToast('已改為下載圖片');
-      } catch {
-        showToast('分享失敗，請再試一次');
-      }
+      showToast('分享失敗，請再試一次');
     }
     setSharing(false);
   }
