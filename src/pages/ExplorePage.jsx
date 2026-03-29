@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import TaiwanMap from '../components/TaiwanMap';
 import CityPanel from '../components/CityPanel';
 import { getCityCounts, getCityDetail } from '../lib/api';
@@ -8,6 +8,8 @@ import { displayName } from '../components/TaiwanMap';
 
 export default function ExplorePage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const [hasSubmitted] = useState(() => localStorage.getItem('hasSubmitted') === 'true');
   const [cityCounts, setCityCounts] = useState({});
   const [selectedCity, setSelectedCity] = useState(searchParams.get('city') || null);
   const [cityData, setCityData] = useState(null);
@@ -38,6 +40,30 @@ export default function ExplorePage() {
 
   const totalCount = Object.values(cityCounts).reduce((a, b) => a + b, 0);
   const coveredCities = Object.keys(cityCounts).filter((k) => cityCounts[k] > 0).length;
+
+  if (!hasSubmitted) {
+    return (
+      <div className="py-20 sm:py-28 px-5 sm:px-8 flex items-center justify-center min-h-[60vh]">
+        <div className="max-w-md mx-auto text-center animate-float-in">
+          <div className="glass-card-strong p-10 sm:p-14">
+            <div className="text-5xl sm:text-6xl mb-6">🔒</div>
+            <h2 className="text-xl sm:text-2xl font-black text-surface-900 mb-3">
+              先填問卷，才能探索地圖
+            </h2>
+            <p className="text-sm sm:text-base text-surface-600 mb-8 leading-relaxed">
+              完成 AI 使用紀錄填寫後，即可解鎖全台探索地圖，看看各縣市的 AI 使用趨勢！
+            </p>
+            <button
+              onClick={() => navigate('/survey')}
+              className="btn-primary w-full text-base py-3"
+            >
+              📝 立即填寫問卷
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="py-10 sm:py-14 px-5 sm:px-8">

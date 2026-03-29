@@ -5,7 +5,9 @@
       "Bash(npm uninstall:*)",
       "Bash(npm install:*)",
       "WebFetch(domain:localhost)",
-      "Bash(node:*)"
+      "Bash(node:*)",
+      "Skill(career-business-advisor)",
+      "Bash(find /d/IdeaProject/ai-tool-map/src -type f -name *.tsx -o -name *.ts -o -name *.jsx -o -name *.js)"
     ]
   }
 }

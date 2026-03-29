@@ -15,6 +15,7 @@ export default function SurveyPage() {
     try {
       const result = await submitSurvey(data);
       if (result.success || result.id) {
+        localStorage.setItem('hasSubmitted', 'true');
         navigate('/result', {
           state: {
             ...data,
