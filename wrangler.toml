@@ -2,7 +2,9 @@ name = "ai-tool-map"
 compatibility_date = "2024-12-01"
 pages_build_output_dir = "dist"
 
+# 注意：此 D1 與另一個專案共用（ai-tool-map 的 submissions 表 + asset-management 的資產表），2026-12-04 合併以節省免費方案 10 個資料庫的額度。
+# 兩個專案的表名不可互相衝突；刪除或重建此資料庫會同時影響兩個專案。
 [[d1_databases]]
 binding = "DB"
-database_name = "ai-tool-map-db"
-database_id = "14b5280a-123b-4020-aec9-41f4b52e15cd"
+database_name = "tool-map-and-assets"
+database_id = "4389b450-07d8-4630-b043-0469e9eff7ca"

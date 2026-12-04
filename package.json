@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "pages:dev": "wrangler pages dev --d1 DB=ai-tool-map-db -- npm run dev"
+    "pages:dev": "wrangler pages dev --d1 DB=tool-map-and-assets -- npm run dev"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",
